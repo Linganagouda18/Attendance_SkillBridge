@@ -121,3 +121,42 @@ npm run dev
 cd frontend
 npm install
 npm run dev
+
+---
+
+## Deployment
+
+This repo is configured for:
+
+- Frontend on Vercel
+- Backend API on Render
+
+### 1. Deploy Backend on Render
+
+Create a new Render Blueprint from this repository. Render will use `render.yaml` and deploy the `backend` folder as a Node web service.
+
+Set these Render environment variables:
+
+```bash
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+FRONTEND_URL=https://your-vercel-app.vercel.app
+```
+
+After deployment, verify:
+
+```bash
+https://your-render-service.onrender.com/api/health
+```
+
+### 2. Deploy Frontend on Vercel
+
+Import this repository in Vercel. The root `vercel.json` builds the `frontend` app and serves `frontend/dist`.
+
+Set this Vercel environment variable:
+
+```bash
+VITE_API_BASE_URL=https://your-render-service.onrender.com/api
+```
+
+Redeploy the frontend after adding the final Render backend URL.
